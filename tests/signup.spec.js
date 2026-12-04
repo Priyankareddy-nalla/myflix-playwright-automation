@@ -29,7 +29,7 @@ test('Signup should not allow empty username', async ({ page }) => {
 test('Signup should not allow duplicate username', async ({ page }) => {
     const signup = new SignUpPage(page);
     await signup.goto();
-    await signup.userName.fill('Priyanka');
+    await signup.userName.fill('Priyanka6');
     await signup.passWord.fill('pwd@123');
     await signup.email.fill('priyanka4@example.com');
     await signup.dateOfBirth.fill('2020-02-10');
