@@ -43,4 +43,39 @@ test('Signup should not allow duplicate username', async ({ page }) => {
     expect(dialog.message()).toBe('Signup failed');
 
     await dialog.accept();
-})
+});
+
+
+test('Signup should not allow empty password', async ({ page }) => {
+
+    const signup = new SignUpPage(page);
+
+    await signup.goto();
+    await signup.userName.fill('PriyankaTest');
+
+    await signup.signUpButton.click();
+
+    const isPasswordRequired = await signup.passWord.evaluate(
+        input => input.validity.valueMissing
+    );
+
+    expect(isPasswordRequired).toBe(true);
+
+});
+
+test('Signup should not allow empty email', async ({ page }) => {
+
+    const signup = new SignUpPage(page);
+
+    await signup.goto();
+    await signup.userName.fill('PriyankaTest');
+    await signup.passWord.fill('passwordtest')
+    await signup.signUpButton.click();
+
+    const isEmailRequired = await signup.email.evaluate(
+        input => input.validity.valueMissing
+    );
+
+    expect(isEmailRequired).toBe(true);
+
+});
