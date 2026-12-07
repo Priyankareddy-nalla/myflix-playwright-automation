@@ -79,3 +79,29 @@ Duplicate email registration should be rejected if email uniqueness is required.
 
 Actual Result:
 Application accepts registration with an existing email address.
+
+### TC_REG_005: Registration with Empty Password
+
+Steps: 
+1. Enter a username, leave password empty, enter a valid email and date of birth, then click Signup.
+2. Expected Result: Registration should be prevented, and password validation should appear.
+
+Actual Result: Browser displays required-field validation.
+
+### TC_REG_006: Registration with Empty Email
+
+Steps: 
+1. Enter a username and password, leave email empty, enter date of birth, then click Signup.
+
+Expected Result: Registration should be preventedand email validation should appear.
+
+Actual Result: Browser displays required-field validation.
+
+### TC_REG_007: Registration with All Fields Empty
+
+Steps: 
+1. Open registration page and click Signup without entering any details.
+
+Expected Result: Registration should be prevented, and username validation should appear.
+
+Actual Result: Browser displays username required validation.
