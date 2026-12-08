@@ -79,3 +79,17 @@ test('Signup should not allow empty email', async ({ page }) => {
     expect(isEmailRequired).toBe(true);
 
 });
+
+test('Signup should not allow all fields to be empty', async ( {page}) => {
+    const signUp = new SignUpPage(page);
+
+    await signUp.goto();
+
+    await signUp.signUpButton.click();
+
+    const isUsernameRequired = await signUp.userName.evaluate(
+        input =>input.validity.valueMissing
+    );
+
+    expect(isUsernameRequired).toBe(true);
+})
