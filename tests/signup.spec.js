@@ -80,7 +80,7 @@ test('Signup should not allow empty email', async ({ page }) => {
 
 });
 
-test('Signup should not allow all fields to be empty', async ( {page}) => {
+test('Signup should not allow all fields to be empty', async ({ page }) => {
     const signUp = new SignUpPage(page);
 
     await signUp.goto();
@@ -88,8 +88,48 @@ test('Signup should not allow all fields to be empty', async ( {page}) => {
     await signUp.signUpButton.click();
 
     const isUsernameRequired = await signUp.userName.evaluate(
-        input =>input.validity.valueMissing
+        input => input.validity.valueMissing
     );
 
     expect(isUsernameRequired).toBe(true);
-})
+});
+
+
+test('Signup should not allow invalid email format', async ({ page }) => {
+
+    const signup = new SignUpPage(page);
+
+    await signup.goto();
+
+    await signup.userName.fill("Priyanka");
+    await signup.passWord.fill("passwordtest");
+    await signup.email.fill('priyankaemail');
+    await signup.dateOfBirth.fill('2020-02-10');
+    await signup.signUpButton.click();
+
+    const isEmailValid = await signup.email.evaluate(
+        input => input.validity.typeMismatch
+    );
+
+    expect(isEmailValid).toBe(true);
+
+});
+
+
+test('Signup should not allow empty date of birth', async ({ page }) => {
+    const signup = new SignUpPage(page);
+
+    await signup.goto();
+
+    await signup.userName.fill('PriyankaTest');
+    await signup.passWord.fill('password123');
+    await signup.email.fill('priyanka@example.com');
+
+    await signup.signUpButton.click();
+
+    const isDateRequired = await signup.dateOfBirth.evaluate(
+        input => input.validity.valueMissing
+    );
+
+    expect(isDateRequired).toBe(true);
+});
