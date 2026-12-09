@@ -25,6 +25,8 @@ Steps:
 Expected Result:
 Error message should be displayed.
 
+Status: Passed
+
 ## Registration
 
 ### TC_REG_001: Valid Registration
@@ -40,6 +42,11 @@ Steps:
 Expected Result:
 User should register successfully and receive a success message.
 
+Actual Result:
+User registered successfully and received a success message.
+
+Status: Passed
+
 ### TC_REG_002: Registration with Empty Username
 
 Steps:
@@ -50,6 +57,10 @@ Steps:
 
 Expected Result:
 Registration should be prevented by required field validation.
+
+Actual Result: Browser displays required-field validation.
+
+Status: Passed
 
 ### TC_REG_003: Registration with Duplicate Username
 
@@ -63,6 +74,11 @@ Steps:
 
 Expected Result:
 Registration should be rejected with an error message.
+
+Actual Result:
+Application displayed error message.
+
+Status: Passed
 
 ### TC_REG_004: Registration with Duplicate Email
 
@@ -80,6 +96,7 @@ Duplicate email registration should be rejected if email uniqueness is required.
 Actual Result:
 Application accepts registration with an existing email address.
 
+
 ### TC_REG_005: Registration with Empty Password
 
 Steps: 
@@ -87,6 +104,8 @@ Steps:
 2. Expected Result: Registration should be prevented, and password validation should appear.
 
 Actual Result: Browser displays required-field validation.
+
+Status: Passed
 
 ### TC_REG_006: Registration with Empty Email
 
@@ -97,6 +116,8 @@ Expected Result: Registration should be preventedand email validation should app
 
 Actual Result: Browser displays required-field validation.
 
+Status: Passed
+
 ### TC_REG_007: Registration with All Fields Empty
 
 Steps: 
@@ -105,3 +126,37 @@ Steps:
 Expected Result: Registration should be prevented, and username validation should appear.
 
 Actual Result: Browser displays username required validation.
+
+Status: Passed
+
+### TC_REG_008: Registration with Invalid Email Format
+
+Steps:
+1. Open the registration page.
+2. Enter a valid username.
+3. Enter a valid password.
+4. Enter an invalid email address (e.g., priyanka123).
+5. Enter a valid date of birth.
+6. Click the Signup button.
+
+Expected Result: Registration should be prevented and an email format validation message should be displayed.
+
+Actual Result: Browser displays a validation message asking for a valid email address (including @).
+
+Status: Passed
+
+### TC_REG_009: Registration with Empty Date of Birth
+
+Steps:
+1. Open the registration page.
+2. Enter a valid username.
+3. Enter a valid password.
+4. Enter a valid email address.
+5. Leave the date of birth field empty.
+6. Click the Signup button.
+
+Expected Result: Registration should be prevented, and date of birth required-field validation should appear.
+
+Actual Result: Browser displays required-field validation for date of birth.
+
+Status: Passed
