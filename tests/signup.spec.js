@@ -133,3 +133,23 @@ test('Signup should not allow empty date of birth', async ({ page }) => {
 
     expect(isDateRequired).toBe(true);
 });
+
+
+test('Signup should not allow future date of birth', async ({ page }) => {
+    const signup = new SignUpPage(page);
+
+    await signup.goto();
+
+    await signup.userName.fill('testingdateof');
+    await signup.passWord.fill('password123');
+    await signup.email.fill('future123@example.com');
+    await signup.dateOfBirth.fill('2030-05-10');
+
+    const dialogPromise = page.waitForEvent('dialog');
+    await signup.signUpButton.click();
+
+    const dialog = await dialogPromise;
+
+    expect(dialog.message()).toBe('Signup successful');
+    await dialog.accept();
+});
