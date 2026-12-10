@@ -48,3 +48,11 @@ Verified through Playwright automation that the application rejects an existing 
 The application accepts registration with an email address that already exists.
 
 ![Duplicate Email](screenshots/duplicate-email.png)
+
+### 3. Future Date of Birth Validation
+
+The application accepts future dates of birth and successfully stores them in the database, indicating a potential validation issue.
+
+Result: Potential Defect
+
+![Database Evidence:](screenshots/DoB.png)
