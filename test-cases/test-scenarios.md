@@ -160,3 +160,23 @@ Expected Result: Registration should be prevented, and date of birth required-fi
 Actual Result: Browser displays required-field validation for date of birth.
 
 Status: Passed
+
+### TC_REG_010: Registration with Future Date of Birth
+
+Steps:
+1. Open the registration page.
+2. Enter a valid username.
+3. Enter a valid password.
+4. Enter a valid email address.
+5. Enter a future date of birth (e.g., 2030-05-10).
+6. Click the Signup button.
+
+Expected Result:
+Registration should be rejected, and an appropriate validation message should be displayed because the date of birth is in the future.
+
+Actual Result:
+Application displays "Signup successful" and accepts the registration. Database verification confirms that future dates of birth are saved.
+
+Status: Potential Defect
+
+Evidence: Database screenshot showing future dates of birth
