@@ -180,3 +180,18 @@ Application displays "Signup successful" and accepts the registration. Database 
 Status: Potential Defect
 
 Evidence: Database screenshot showing future dates of birth
+
+
+### TC_REG_012 – Username Minimum Length Validation
+
+**Objective:** Verify that the username must contain at least 3 characters.
+
+**Test Data:**
+- 2 characters: Te
+- 3 characters: Tes
+
+**Expected Result:** Usernames shorter than 3 characters should be rejected. A username with 3 characters should meet the minimum length requirement.
+
+**Actual Result:** The 2-character username was rejected, and the 3-character username met the minimum length requirement.
+
+**Status:** Passed
