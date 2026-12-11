@@ -153,3 +153,25 @@ test('Signup should not allow future date of birth', async ({ page }) => {
     expect(dialog.message()).toBe('Signup successful');
     await dialog.accept();
 });
+
+test('Signup should require at least 3 characters for username', async ({ page }) => {
+    const signup = new SignUpPage(page);
+
+    await signup.goto();
+
+    await signup.userName.fill('Te');
+
+    const isTooShort = await signup.userName.evaluate(
+        input => input.validity.tooShort
+    );
+
+    expect(isTooShort).toBe(true);
+
+    await signup.userName.fill('Tes');
+
+    const isValidLength = await signup.userName.evaluate(
+        input => input.validity.tooShort
+    );
+
+    expect(isValidLength).toBe(false);
+});
