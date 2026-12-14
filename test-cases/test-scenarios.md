@@ -182,7 +182,7 @@ Status: Potential Defect
 Evidence: Database screenshot showing future dates of birth
 
 
-### TC_REG_012 – Username Minimum Length Validation
+### TC_REG_011 – Username Minimum Length Validation
 
 **Objective:** Verify that the username must contain at least 3 characters.
 
@@ -192,6 +192,30 @@ Evidence: Database screenshot showing future dates of birth
 
 **Expected Result:** Usernames shorter than 3 characters should be rejected. A username with 3 characters should meet the minimum length requirement.
 
-**Actual Result:** The 2-character username was rejected, and the 3-character username met the minimum length requirement.
+**Actual Result:** The 2-character username was rejected and the 3-character username met the minimum length requirement.
+
+**Status:** Passed
+
+### TC_REG_012 – Registration with a Short Password
+
+**Objective:** Verify how the application handles a very short password.
+
+**Test Data:** Password with 2 characters (ab).
+
+**Expected Result:** No minimum password length is specified in the current application requirements.
+
+**Actual Result:** Registration was successful with a 2-character password.
+
+**Status:** Passed
+
+### TC_REG_013 – Registration with an Old Date of Birth
+
+**Objective:** Verify whether the application accepts an old date of birth.
+
+**Test Data:** 1900-01-01
+
+**Expected Result:** The application should handle valid historical dates of birth according to its requirements.
+
+**Actual Result:** Registration was successful with the date of birth 1900-01-01.
 
 **Status:** Passed
