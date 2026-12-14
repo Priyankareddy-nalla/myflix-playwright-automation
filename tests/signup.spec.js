@@ -175,3 +175,45 @@ test('Signup should require at least 3 characters for username', async ({ page }
 
     expect(isValidLength).toBe(false);
 });
+
+test('Signup should accept a short password', async ({ page }) => {
+    const signup = new SignUpPage(page);
+
+    await signup.goto();
+
+    await signup.userName.fill('ShortPwd');
+    await signup.passWord.fill('ab');
+    await signup.email.fill('shortpwd123@example.com');
+    await signup.dateOfBirth.fill('2000-05-10');
+
+    const dialogPromise = page.waitForEvent('dialog');
+
+    await signup.signUpButton.click();
+
+    const dialog = await dialogPromise;
+
+    expect(dialog.message()).toBe('Signup successful');
+
+    await dialog.accept();
+});
+
+test('Signup accepts an old date of birth', async ({ page }) => {
+    const signup = new SignUpPage(page);
+
+    await signup.goto();
+
+    await signup.userName.fill('OldUser');
+    await signup.passWord.fill('password123');
+    await signup.email.fill('olduser123@example.com');
+    await signup.dateOfBirth.fill('1900-01-01');
+
+    const dialogPromise = page.waitForEvent('dialog');
+
+    await signup.signUpButton.click();
+
+    const dialog = await dialogPromise;
+
+    expect(dialog.message()).toBe('Signup successful');
+
+    await dialog.accept();
+});
