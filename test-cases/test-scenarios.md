@@ -27,6 +27,72 @@ Error message should be displayed.
 
 Status: Passed
 
+### TC_LOGIN_003 – Login with Empty Username
+
+Objective: Verify that the user cannot log in with an empty username.
+
+Test Steps:
+
+1. Open the MyFlix login page.
+
+2. Leave the username field empty.
+
+3. Enter a valid password.
+
+4. Click the Login button.
+
+Test Data: Empty username, valid password.
+
+Expected Result: The browser should display required-field validation for the username and prevent form submission.
+
+Actual Result: Browser required-field validation was triggered. Login was prevented.
+
+Status: Passed
+
+### TC_LOGIN_004 – Login with Empty Password
+
+Objective: Verify that the user cannot log in with an empty password.
+
+Test Steps:
+
+1. Open the MyFlix login page.
+
+2. Enter a valid username.
+
+3. Leave the password field empty.
+
+4. Click the Login button.
+
+Test Data: Valid username, empty password.
+
+Expected Result: The browser should display required-field validation for the password and prevent form submission.
+
+Actual Result: Browser required-field validation was triggered. Login was prevented.
+
+Status: Passed
+
+### TC_LOGIN_005 – Login with Both Fields Empty
+
+Objective: Verify that the user cannot log in when both fields are empty.
+
+Test Steps:
+
+1. Open the MyFlix login page.
+
+2. Leave the username field empty.
+
+3. Leave the password field empty.
+
+4. Click the Login button.
+
+Test Data: Empty username and empty password.
+
+Expected Result: The browser should display required-field validation and prevent form submission.
+
+Actual Result: Browser required-field validation was triggered for the username field. Login was prevented.
+
+Status: Passed
+
 ## Registration
 
 ### TC_REG_001: Valid Registration
