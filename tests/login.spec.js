@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { HomePage } from '../pages/HomePage';
 
@@ -26,5 +26,54 @@ test('User can login and see homepage navigation', async ({ page }) => {
 
     // await homePage.verifySearchCleared();
 
+});
+
+
+test('Login should not allow empty username', async ({ page }) => {
+
+    const login = new LoginPage(page);
+
+    await login.goto();
+
+    await login.passwordInput.fill('password123');
+    await login.loginButton.click();
+
+
+    const isUsernameRequired = await login.usernameInput.evaluate(
+        input => input.validity.valueMissing
+    );
+
+
+    expect(isUsernameRequired).toBe(true);
+});
+
+
+test('Login should not allow empty password', async ({ page }) => {
+    const login = new LoginPage(page);
+
+    await login.goto();
+
+    await login.usernameInput.fill('validUsername');
+    await login.loginButton.click();
+
+    const isPasswordRequired = await login.passwordInput.evaluate(
+        input => input.validity.valueMissing
+    );
+
+    expect(isPasswordRequired).toBe(true);
+});
+
+test('Login should not allow both fields to be empty', async ({ page }) => {
+    const login = new LoginPage(page);
+
+    await login.goto();
+
+    await login.loginButton.click();
+
+    const isUsernameRequired = await login.usernameInput.evaluate(
+        input => input.validity.valueMissing
+    );
+
+    expect(isUsernameRequired).toBe(true);
 });
 
