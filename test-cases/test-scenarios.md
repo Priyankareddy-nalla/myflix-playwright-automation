@@ -93,6 +93,26 @@ Actual Result: Browser required-field validation was triggered for the username 
 
 Status: Passed
 
+
+TC_LOGIN_006 – Login with Incorrect Password
+
+Objective: Verify that the application prevents login when an incorrect password is entered.
+
+Test Steps:
+
+1. Open the MyFlix login page.
+2. Enter a valid registered username.
+3. Enter an incorrect password.
+4. Click the Login button.
+
+Test Data: Valid registered username and incorrect password.
+
+Expected Result: The application should reject the login attempt and display an appropriate error message.
+
+Actual Result: The application displayed a popup message: "No such user".
+
+Status: Passed
+
 ## Registration
 
 ### TC_REG_001: Valid Registration
