@@ -77,3 +77,22 @@ test('Login should not allow both fields to be empty', async ({ page }) => {
     expect(isUsernameRequired).toBe(true);
 });
 
+test('Login should reject an incorrect password', async ({ page }) => {
+    const login = new LoginPage(page);
+
+    await login.goto();
+
+    await login.usernameInput.fill('Priyanka');
+    await login.passwordInput.fill('wrongPass123');
+
+    const dialogPromise = page.waitForEvent('dialog');
+
+    await login.loginButton.click();
+
+    const dialog = await dialogPromise;
+
+    expect(dialog.message()).toBe('No such user');
+
+    await dialog.accept();
+});
+
